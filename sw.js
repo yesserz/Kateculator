@@ -1,9 +1,9 @@
-const CACHE_VERSION = 'kateculator-v5';
+const CACHE_VERSION = 'kateculator-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=6',
+  './app.js?v=6',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Navigation requests: network-first so GitHub Pages updates appear promptly, with offline fallback
+  // Navigation & same-origin code/styles: network-first so HTML, CSS and JS stay in sync on every deploy
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -52,12 +52,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static assets & Google Fonts: stale-while-revalidate
   const isSameOrigin = url.origin === self.location.origin;
   const isGoogleFonts =
     url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
 
-  if (isSameOrigin || isGoogleFonts) {
+  if (isSameOrigin) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_VERSION).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request)),
+    );
+    return;
+  }
+
+  if (isGoogleFonts) {
     event.respondWith(
       caches.match(request).then((cached) => {
         const networkFetch = fetch(request)

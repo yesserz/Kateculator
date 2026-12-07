@@ -777,8 +777,12 @@ button {
 }
 
 .time-input-shell input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
   border: 0;
+  border-radius: 0;
   background: transparent;
+  box-shadow: none;
   font-family: var(--font-mono);
   font-size: clamp(1.5rem, 6.2vw, 1.9rem);
   font-weight: 700;
@@ -787,6 +791,10 @@ button {
   min-inline-size: 0;
   padding: 0.25rem 0;
   font-variant-numeric: tabular-nums;
+}
+
+.time-input-shell input[type="time"]::-webkit-date-and-time-value {
+  text-align: center;
 }
 
 .time-input-shell input[type="time"]:focus-visible {
