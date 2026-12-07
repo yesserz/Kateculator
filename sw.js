@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'kateculator-v3';
+const CACHE_VERSION = 'kateculator-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

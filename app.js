@@ -242,7 +242,8 @@
     sleepPill: document.getElementById('sleepPill'),
     sleepText: document.getElementById('sleepText'),
 
-    targetTimeInput: document.getElementById('targetTimeInput'),
+    targetHourInput: document.getElementById('targetHourInput'),
+    targetMinuteInput: document.getElementById('targetMinuteInput'),
     bufferControl: document.getElementById('bufferControl'),
     bufferBadge: document.getElementById('bufferBadge'),
     timelineStartLabel: document.getElementById('timelineStartLabel'),
@@ -595,8 +596,13 @@
 
     updateSleepEstimate(schedule);
 
-    if (el.targetTimeInput.value !== targetStr) {
-      el.targetTimeInput.value = targetStr;
+    const targetH = String(Math.floor(schedule.targetMinutes / 60)).padStart(2, '0');
+    const targetM = String(schedule.targetMinutes % 60).padStart(2, '0');
+    if (document.activeElement !== el.targetHourInput && el.targetHourInput.value !== targetH) {
+      el.targetHourInput.value = targetH;
+    }
+    if (document.activeElement !== el.targetMinuteInput && el.targetMinuteInput.value !== targetM) {
+      el.targetMinuteInput.value = targetM;
     }
     document.querySelectorAll('[data-set-time]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.setTime === targetStr);
@@ -705,7 +711,7 @@
       titleSpan.textContent = step.title;
       titleRow.appendChild(titleSpan);
 
-      if (step.isTransit) {
+      if (step.isTransit && !/дорог/i.test(step.title)) {
         const tag = document.createElement('span');
         tag.className = 'step-transit-tag';
         tag.textContent = 'дорога';
@@ -1100,12 +1106,102 @@
       renderAll();
     });
 
-    el.targetTimeInput.addEventListener('input', () => {
-      const mins = parseTimeString(el.targetTimeInput.value);
-      if (mins === null) return;
-      state.targetMinutes = mins;
-      saveState();
-      renderAll();
+    function syncTargetFromInputs(clampNow = false) {
+      const hRaw = el.targetHourInput.value.replace(/\D/g, '').slice(0, 2);
+      const mRaw = el.targetMinuteInput.value.replace(/\D/g, '').slice(0, 2);
+      if (el.targetHourInput.value !== hRaw) el.targetHourInput.value = hRaw;
+      if (el.targetMinuteInput.value !== mRaw) el.targetMinuteInput.value = mRaw;
+
+      const curH = Math.floor(state.targetMinutes / 60);
+      const curM = state.targetMinutes % 60;
+
+      const parsedH = hRaw === '' ? (clampNow ? curH : null) : Math.min(23, Math.max(0, Number(hRaw)));
+      const parsedM = mRaw === '' ? (clampNow ? curM : null) : Math.min(59, Math.max(0, Number(mRaw)));
+
+      if (parsedH !== null && parsedM !== null) {
+        state.targetMinutes = parsedH * 60 + parsedM;
+        saveState();
+        renderAll();
+      }
+
+      if (clampNow) {
+        el.targetHourInput.value = String(Math.floor(state.targetMinutes / 60)).padStart(2, '0');
+        el.targetMinuteInput.value = String(state.targetMinutes % 60).padStart(2, '0');
+      }
+    }
+
+    el.targetHourInput.addEventListener('focus', () => el.targetHourInput.select());
+    el.targetMinuteInput.addEventListener('focus', () => el.targetMinuteInput.select());
+
+    el.targetHourInput.addEventListener('input', () => {
+      const digits = el.targetHourInput.value.replace(/\D/g, '').slice(0, 2);
+      el.targetHourInput.value = digits;
+      syncTargetFromInputs(false);
+      if (digits.length === 2) {
+        const clamped = Math.min(23, Number(digits));
+        el.targetHourInput.value = String(clamped).padStart(2, '0');
+        syncTargetFromInputs(false);
+        el.targetMinuteInput.focus();
+        el.targetMinuteInput.select();
+      }
+    });
+
+    el.targetMinuteInput.addEventListener('input', () => {
+      const digits = el.targetMinuteInput.value.replace(/\D/g, '').slice(0, 2);
+      el.targetMinuteInput.value = digits;
+      syncTargetFromInputs(false);
+      if (digits.length === 2) {
+        const clamped = Math.min(59, Number(digits));
+        el.targetMinuteInput.value = String(clamped).padStart(2, '0');
+        syncTargetFromInputs(false);
+      }
+    });
+
+    el.targetHourInput.addEventListener('blur', () => syncTargetFromInputs(true));
+    el.targetMinuteInput.addEventListener('blur', () => syncTargetFromInputs(true));
+
+    el.targetHourInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        state.targetMinutes = mod(state.targetMinutes + 60, 1440);
+        el.targetHourInput.value = String(Math.floor(state.targetMinutes / 60)).padStart(2, '0');
+        saveState();
+        renderAll();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        state.targetMinutes = mod(state.targetMinutes - 60, 1440);
+        el.targetHourInput.value = String(Math.floor(state.targetMinutes / 60)).padStart(2, '0');
+        saveState();
+        renderAll();
+      } else if (e.key === ':' || e.key === 'ArrowRight') {
+        if (e.key === ':' || el.targetHourInput.selectionStart === el.targetHourInput.value.length) {
+          e.preventDefault();
+          el.targetMinuteInput.focus();
+          el.targetMinuteInput.select();
+        }
+      }
+    });
+
+    el.targetMinuteInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        state.targetMinutes = mod(state.targetMinutes + 1, 1440);
+        el.targetHourInput.value = String(Math.floor(state.targetMinutes / 60)).padStart(2, '0');
+        el.targetMinuteInput.value = String(state.targetMinutes % 60).padStart(2, '0');
+        saveState();
+        renderAll();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        state.targetMinutes = mod(state.targetMinutes - 1, 1440);
+        el.targetHourInput.value = String(Math.floor(state.targetMinutes / 60)).padStart(2, '0');
+        el.targetMinuteInput.value = String(state.targetMinutes % 60).padStart(2, '0');
+        saveState();
+        renderAll();
+      } else if ((e.key === 'Backspace' && el.targetMinuteInput.value === '') || (e.key === 'ArrowLeft' && el.targetMinuteInput.selectionStart === 0)) {
+        e.preventDefault();
+        el.targetHourInput.focus();
+        el.targetHourInput.select();
+      }
     });
 
     document.querySelectorAll('[data-nudge]').forEach((btn) => {
