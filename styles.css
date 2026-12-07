@@ -769,7 +769,6 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.08rem;
   background: var(--surface-elevated);
   border: 2px solid var(--target-gold);
   border-radius: var(--radius-md);
@@ -777,32 +776,21 @@ button {
   box-shadow: 0 3px 12px rgba(221, 160, 30, 0.14);
 }
 
-.time-part-input {
+.time-input-shell input[type="time"] {
   border: 0;
   background: transparent;
   font-family: var(--font-mono);
   font-size: clamp(1.5rem, 6.2vw, 1.9rem);
   font-weight: 700;
   text-align: center;
-  inline-size: 2.35ch;
-  min-inline-size: 2.35ch;
+  inline-size: 100%;
+  min-inline-size: 0;
   padding: 0.25rem 0;
   font-variant-numeric: tabular-nums;
-  border-radius: 8px;
 }
 
-.time-part-input:focus-visible {
+.time-input-shell input[type="time"]:focus-visible {
   outline: none;
-  background: var(--target-gold-soft);
-}
-
-.time-colon {
-  font-family: var(--font-mono);
-  font-size: clamp(1.45rem, 6vw, 1.85rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ink-muted);
-  user-select: none;
 }
 
 .time-input-shell:has(input:focus-visible) {

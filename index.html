@@ -197,31 +197,10 @@
             <button type="button" class="nudge-btn" data-nudge="-15" aria-label="На 15 минут раньше">−15</button>
             <button type="button" class="nudge-btn nudge-soft" data-nudge="-5" aria-label="На 5 минут раньше">−5</button>
 
-            <div class="time-input-shell" role="group" aria-label="Время, к которому нужно быть на месте (24-часовой формат)">
-              <input
-                type="text"
-                id="targetHourInput"
-                class="time-part-input"
-                value="08"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="2"
-                autocomplete="off"
-                aria-label="Часы (от 0 до 23)"
-              >
-              <span class="time-colon" aria-hidden="true">:</span>
-              <input
-                type="text"
-                id="targetMinuteInput"
-                class="time-part-input"
-                value="50"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="2"
-                autocomplete="off"
-                aria-label="Минуты (от 0 до 59)"
-              >
-            </div>
+            <label class="time-input-shell" for="targetTimeInput">
+              <span class="sr-only">Время, к которому нужно быть на месте</span>
+              <input type="time" id="targetTimeInput" value="08:50" step="60">
+            </label>
 
             <button type="button" class="nudge-btn nudge-soft" data-nudge="5" aria-label="На 5 минут позже">+5</button>
             <button type="button" class="nudge-btn" data-nudge="15" aria-label="На 15 минут позже">+15</button>
