@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#EE7455"/>
+      <stop offset="100%" stop-color="#D44C2E"/>
+    </radialGradient>
+    <linearGradient id="face" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F3EADF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <!-- Little feet -->
+  <path d="M162 390 L132 428" stroke="#2A211C" stroke-width="24" stroke-linecap="round"/>
+  <path d="M350 390 L380 428" stroke="#2A211C" stroke-width="24" stroke-linecap="round"/>
+  <!-- Twin bells -->
+  <g stroke="#2A211C" stroke-width="14" stroke-linejoin="round">
+    <path d="M114 156 A62 62 0 0 1 206 102 Z" fill="#F4C152"/>
+    <path d="M398 156 A62 62 0 0 0 306 102 Z" fill="#F4C152"/>
+  </g>
+  <!-- Top hammer -->
+  <path d="M256 96 L256 124 M236 96 L276 96" stroke="#2A211C" stroke-width="14" stroke-linecap="round"/>
+  <!-- Clock case -->
+  <circle cx="256" cy="272" r="144" fill="#2A211C"/>
+  <circle cx="256" cy="272" r="130" fill="url(#face)"/>
+  <!-- Colored morning routine arc (approx 7:45 to 8:50) -->
+  <path d="M256 272 L166 320 A102 102 0 0 1 155 258 Z" fill="#F4C152" opacity="0.55"/>
+  <path d="M256 272 L155 258 A102 102 0 0 1 174 210 Z" fill="#9B7EBD" opacity="0.5"/>
+  <!-- Hour dots -->
+  <g fill="#2A211C">
+    <circle cx="256" cy="164" r="7"/>
+    <circle cx="364" cy="272" r="7"/>
+    <circle cx="256" cy="380" r="7"/>
+    <circle cx="148" cy="272" r="7"/>
+  </g>
+  <!-- Hands pointing to 07:45 -->
+  <line x1="256" y1="272" x2="196" y2="308" stroke="#2A211C" stroke-width="18" stroke-linecap="round"/>
+  <line x1="256" y1="272" x2="174" y2="272" stroke="#E25D3D" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="256" cy="272" r="14" fill="#E25D3D" stroke="#2A211C" stroke-width="6"/>
+</svg>

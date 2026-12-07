@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Kateculator</title>
+  <meta name="description" content="Kateculator — простой калькулятор времени сборов и будильника с аналоговыми часами.">
+  <meta name="theme-color" content="#FBF6EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151218" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kateculator">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Nunito:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="19" r="12" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.4"/>
+            <path d="M9 9.5A5 5 0 0 1 15 6" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M27 9.5A5 5 0 0 0 21 6" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 19L14 21.5" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 19L12.5 19" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18" cy="19" r="2" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <h1>Kate<em>culator</em></h1>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- LEFT / TOP COLUMN: Analog Clock + Alarm Output -->
+      <section class="clock-stage" aria-labelledby="alarmHeading">
+        <h2 id="alarmHeading" class="sr-only">Аналоговые часы и время будильника</h2>
+
+        <div class="clock-card">
+          <div class="clock-top-controls">
+            <div class="dial-mode-switch" role="group" aria-label="Режим циферблата">
+              <button type="button" class="mode-pill is-active" data-dial-mode="classic" aria-pressed="true">
+                Циферблат
+              </button>
+              <button type="button" class="mode-pill" data-dial-mode="zoom" aria-pressed="false">
+                Зум сборов
+              </button>
+            </div>
+          </div>
+
+          <div class="clock-wrap" id="clockWrap">
+            <svg
+              id="analogClock"
+              class="analog-clock"
+              viewBox="0 0 320 340"
+              role="img"
+              aria-labelledby="clockSvgTitle clockSvgDesc"
+            >
+              <title id="clockSvgTitle">Аналоговые часы будильника</title>
+              <desc id="clockSvgDesc">Стрелки показывают время будильника, цветные сектора показывают этапы сборов до времени прибытия.</desc>
+
+              <defs>
+                <filter id="clockShadow" x="-15%" y="-10%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1E140E" flood-opacity="0.14"/>
+                </filter>
+                <radialGradient id="dialGrad" cx="38%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="var(--dial-bg-top)"/>
+                  <stop offset="100%" stop-color="var(--dial-bg-bottom)"/>
+                </radialGradient>
+                <linearGradient id="bellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F8D277"/>
+                  <stop offset="100%" stop-color="#DF9E2B"/>
+                </linearGradient>
+                <pattern id="bufferStripe" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="7" height="7" fill="var(--buffer-fill)"/>
+                  <line x1="0" y1="0" x2="0" y2="7" stroke="var(--buffer-stripe)" stroke-width="3"/>
+                </pattern>
+              </defs>
+
+              <!-- Clock feet -->
+              <g class="clock-feet" stroke="var(--clock-bezel)" stroke-width="11" stroke-linecap="round">
+                <line x1="94" y1="298" x2="74" y2="324"/>
+                <line x1="226" y1="298" x2="246" y2="324"/>
+              </g>
+
+              <!-- Twin bells -->
+              <g class="clock-bells" aria-hidden="true">
+                <line x1="160" y1="26" x2="160" y2="54" stroke="var(--clock-bezel)" stroke-width="7" stroke-linecap="round"/>
+                <line x1="145" y1="26" x2="175" y2="26" stroke="var(--clock-bezel)" stroke-width="8" stroke-linecap="round"/>
+                <g>
+                  <line x1="95" y1="74" x2="112" y2="90" stroke="var(--clock-bezel)" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M58 84 A44 44 0 0 1 124 44 Z" fill="url(#bellGrad)" stroke="var(--clock-bezel)" stroke-width="5.5" stroke-linejoin="round"/>
+                </g>
+                <g>
+                  <line x1="225" y1="74" x2="208" y2="90" stroke="var(--clock-bezel)" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M262 84 A44 44 0 0 0 196 44 Z" fill="url(#bellGrad)" stroke="var(--clock-bezel)" stroke-width="5.5" stroke-linejoin="round"/>
+                </g>
+              </g>
+
+              <!-- Outer ceramic case -->
+              <g filter="url(#clockShadow)">
+                <circle cx="160" cy="184" r="134" fill="var(--clock-bezel)"/>
+                <circle cx="160" cy="184" r="125" fill="var(--clock-rim)"/>
+                <circle cx="160" cy="184" r="118" fill="url(#dialGrad)"/>
+              </g>
+
+              <!-- Subtle inner reference ring -->
+              <circle cx="160" cy="184" r="96" fill="none" stroke="var(--dial-hairline)" stroke-width="1" stroke-dasharray="2 4"/>
+
+              <!-- Dynamic SVG Layers (populated by app.js) -->
+              <g id="clockArcsLayer"></g>
+              <g id="clockTicksLayer"></g>
+              <g id="clockNumeralsLayer"></g>
+
+              <!-- Daypart emblem on lower dial -->
+              <g id="clockDaypart" class="clock-daypart">
+                <rect x="130" y="218" width="60" height="22" rx="11" fill="var(--dial-badge-bg)" stroke="var(--dial-hairline)" stroke-width="1"/>
+                <text id="clockDaypartText" x="160" y="233" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="0.06em" fill="var(--ink-muted)">УТРО</text>
+              </g>
+
+              <!-- Target arrival hand (gold dashed) + draggable handle -->
+              <g id="clockTargetGroup">
+                <line id="targetHourHand" x1="160" y1="184" x2="160" y2="112" stroke="var(--target-gold)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+                <line id="targetMinTick" x1="160" y1="74" x2="160" y2="66" stroke="var(--target-gold)" stroke-width="4" stroke-linecap="round"/>
+                <g id="targetDragHandle" class="drag-handle" tabindex="0" role="slider" aria-label="Повернуть время прибытия" aria-valuemin="0" aria-valuemax="1435" aria-valuenow="530">
+                  <circle class="drag-halo" cx="160" cy="70" r="18" fill="transparent"/>
+                  <circle class="drag-pin" cx="160" cy="70" r="9.5" fill="var(--target-gold)" stroke="var(--dial-bg-top)" stroke-width="2.6"/>
+                  <circle class="drag-dot" cx="160" cy="70" r="3" fill="#2A211C"/>
+                </g>
+              </g>
+
+              <!-- Alarm Hands (classic mode) -->
+              <g id="clockHandsGroup">
+                <line id="alarmHourHand" x1="160" y1="184" x2="160" y2="122" stroke="var(--ink)" stroke-width="7.5" stroke-linecap="round"/>
+                <line id="alarmMinuteHand" x1="160" y1="184" x2="160" y2="90" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
+                <line id="liveSecondHand" x1="160" y1="198" x2="160" y2="86" stroke="var(--second-hand)" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="160" cy="184" r="8.5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>
+                <circle cx="160" cy="184" r="2.6" fill="var(--dial-bg-top)"/>
+              </g>
+
+              <!-- Zoom-mode center readout (shown only in zoom dial mode) -->
+              <g id="zoomCenterGroup" class="zoom-center-group" hidden>
+                <circle cx="160" cy="184" r="52" fill="var(--dial-bg-top)" stroke="var(--dial-hairline)" stroke-width="1.5"/>
+                <text id="zoomCenterLabel" x="160" y="169" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.06em" fill="var(--ink-muted)">БУДИЛЬНИК</text>
+                <text id="zoomCenterTime" x="160" y="196" text-anchor="middle" font-size="26" font-weight="800" font-family="var(--font-mono)" fill="var(--accent)">07:45</text>
+                <text id="zoomCenterSpan" x="160" y="213" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-muted)">1 ч 05 мин</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Big Alarm Output -->
+          <div class="alarm-readout">
+            <div class="alarm-readout-head">
+              <span class="eyebrow">Ставь будильник на</span>
+              <span class="day-shift-badge" id="dayShiftBadge" hidden>накануне</span>
+            </div>
+
+            <div class="alarm-digits-row">
+              <output id="alarmTimeOutput" class="alarm-digits" aria-live="polite">07:45</output>
+              <div class="alarm-meta-stack">
+                <div class="meta-chip">
+                  <span>Сборы: <strong id="totalPrepOutput">1 ч 05 мин</strong></span>
+                </div>
+                <div class="meta-chip meta-chip-leave" id="leaveHomeChip">
+                  <span>Выход в <strong id="leaveHomeOutput">08:20</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sleep-pill" id="sleepPill" aria-live="polite">
+              <span id="sleepText">Если уснуть прямо сейчас — поспишь 8 ч 00 мин</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT / BOTTOM COLUMN: Target Time, Realism Mode, Steps -->
+      <div class="controls-column">
+        <!-- Target Time Card -->
+        <section class="panel target-panel" aria-labelledby="targetHeading">
+          <div class="panel-header">
+            <h2 id="targetHeading">К скольки надо быть?</h2>
+          </div>
+
+          <div class="target-time-row">
+            <button type="button" class="nudge-btn" data-nudge="-15" aria-label="На 15 минут раньше">−15</button>
+            <button type="button" class="nudge-btn nudge-soft" data-nudge="-5" aria-label="На 5 минут раньше">−5</button>
+
+            <label class="time-input-shell" for="targetTimeInput">
+              <span class="sr-only">Время, к которому нужно быть на месте</span>
+              <input type="time" id="targetTimeInput" value="08:50" step="60">
+            </label>
+
+            <button type="button" class="nudge-btn nudge-soft" data-nudge="5" aria-label="На 5 минут позже">+5</button>
+            <button type="button" class="nudge-btn" data-nudge="15" aria-label="На 15 минут позже">+15</button>
+          </div>
+
+          <div class="quick-times" role="group" aria-label="Частое время прибытия">
+            <button type="button" class="chip-btn" data-set-time="08:50">08:50</button>
+            <button type="button" class="chip-btn" data-set-time="11:00">11:00</button>
+            <button type="button" class="chip-btn" data-set-time="13:00">13:00</button>
+          </div>
+        </section>
+
+        <!-- Realism / Panic Buffer -->
+        <section class="panel buffer-panel" aria-labelledby="bufferHeading">
+          <div class="panel-header">
+            <h2 id="bufferHeading">Поправка на реальность</h2>
+            <span class="buffer-badge" id="bufferBadge">+0 мин</span>
+          </div>
+          <div class="segmented-control" id="bufferControl" role="radiogroup" aria-label="Запас времени на непредвиденное">
+            <button type="button" class="seg-btn is-active" role="radio" aria-checked="true" data-buffer="0">
+              <span class="seg-title">Идеально</span>
+              <span class="seg-sub">+0 мин</span>
+            </button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-buffer="10">
+              <span class="seg-title">Реалистично</span>
+              <span class="seg-sub">+10 мин</span>
+            </button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-buffer="20">
+              <span class="seg-title">Чёлка не легла</span>
+              <span class="seg-sub">+20 мин</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Steps & Timeline -->
+        <section class="panel steps-panel" aria-labelledby="stepsHeading">
+          <div class="panel-header">
+            <h2 id="stepsHeading">Из чего состоят сборы</h2>
+            <button type="button" id="addStepBtn" class="btn btn-add">
+              <span aria-hidden="true">＋</span>
+              <span>Свой пункт</span>
+            </button>
+          </div>
+
+          <!-- Proportional horizontal morning timeline -->
+          <div class="timeline-bar-wrap" aria-label="Шкала распределения времени">
+            <div class="timeline-labels">
+              <span id="timelineStartLabel">07:45</span>
+              <span id="timelineEndLabel">08:50</span>
+            </div>
+            <div class="timeline-bar" id="timelineBar" role="group" aria-label="Этапы сборов на шкале"></div>
+          </div>
+
+          <!-- Routine step cards -->
+          <ul class="steps-list" id="stepsList">
+            <!-- Populated by app.js -->
+          </ul>
+
+          <!-- Quick Add Suggestions -->
+          <div class="quick-add-box" id="quickAddBox">
+            <p class="quick-add-title">Быстро добавить:</p>
+            <div class="quick-add-chips" id="quickAddChips">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Не насилуй калькулятор</p>
+    </footer>
+  </div>
+
+  <!-- Toast status banner -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Native Modal Dialog: Add / Edit Step -->
+  <dialog id="taskDialog" class="sheet-dialog" closedby="any" aria-labelledby="taskDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h1 id="taskDialogTitle">Новый пункт сборов</h1>
+        <button type="button" class="icon-btn dialog-close-btn" data-close-dialog="taskDialog" aria-label="Закрыть окно">✕</button>
+      </div>
+
+      <form id="taskForm" class="dialog-form">
+        <input type="hidden" id="taskEditId" value="">
+
+        <div class="field-group">
+          <label for="taskTitleInput">Что нужно сделать?</label>
+          <input
+            type="text"
+            id="taskTitleInput"
+            name="title"
+            required
+            maxlength="48"
+            placeholder="Например: Уложить чёлку"
+            autocomplete="off"
+            autofocus
+          >
+        </div>
+
+        <div class="field-group">
+          <label for="taskMinutesInput">Сколько минут?</label>
+          <div class="minutes-input-row">
+            <input
+              type="number"
+              id="taskMinutesInput"
+              name="minutes"
+              min="1"
+              max="360"
+              step="1"
+              value="10"
+              required
+              inputmode="numeric"
+            >
+            <span class="minutes-unit">мин</span>
+          </div>
+          <div class="quick-minutes" role="group" aria-label="Быстрый выбор минут">
+            <button type="button" class="chip-btn" data-pick-min="3">3</button>
+            <button type="button" class="chip-btn" data-pick-min="5">5</button>
+            <button type="button" class="chip-btn" data-pick-min="10">10</button>
+            <button type="button" class="chip-btn" data-pick-min="15">15</button>
+            <button type="button" class="chip-btn" data-pick-min="20">20</button>
+            <button type="button" class="chip-btn" data-pick-min="30">30</button>
+            <button type="button" class="chip-btn" data-pick-min="45">45</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Цвет на часах</span>
+          <div class="color-grid" id="colorPickerGrid" role="radiogroup" aria-label="Выбор цвета сектора"></div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="taskIsTransitInput">
+          <span>Это дорога <em>(подскажет время выхода из дома)</em></span>
+        </label>
+
+        <div class="dialog-actions">
+          <button type="button" id="deleteTaskBtn" class="btn btn-danger" hidden>Удалить</button>
+          <div class="dialog-actions-right">
+            <button type="button" class="btn btn-secondary" data-close-dialog="taskDialog">Отмена</button>
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
