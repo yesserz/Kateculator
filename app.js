@@ -264,7 +264,6 @@
     deleteTaskBtn: document.getElementById('deleteTaskBtn'),
 
     snowCanvas: document.getElementById('snowCanvas'),
-    snowToggleBtn: document.getElementById('snowToggleBtn'),
     toastBanner: document.getElementById('toastBanner'),
   };
 
@@ -1274,7 +1273,7 @@
   }
 
   /* ========================================================================
-     Gentle Winter Snowfall Canvas (Adaptive Light/Dark + Pause/Reduced Motion)
+     Gentle Winter Snowfall Canvas (Adaptive Light/Dark + Reduced Motion)
      ======================================================================== */
 
   function setupWinterSnow() {
@@ -1287,22 +1286,11 @@
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let isDark = darkQuery.matches;
     let prefersReduced = reducedMotionQuery.matches;
-    let userPaused = prefersReduced;
     let rafId = 0;
     let lastTime = 0;
     let width = 0;
     let height = 0;
     let flakes = [];
-
-    function syncPauseUi() {
-      const paused = userPaused || prefersReduced;
-      document.documentElement.classList.toggle('motion-paused', paused);
-      if (el.snowToggleBtn) {
-        const label = paused ? 'Включить снег' : 'Остановить снег';
-        el.snowToggleBtn.setAttribute('aria-label', label);
-        el.snowToggleBtn.setAttribute('title', label);
-      }
-    }
 
     function createFlake(randomY = true) {
       const isStar = Math.random() < 0.22;
@@ -1340,7 +1328,7 @@
         flakes.length = targetCount;
       }
 
-      if (userPaused || prefersReduced) {
+      if (prefersReduced) {
         drawFrame(0, false);
       }
     }
@@ -1366,7 +1354,6 @@
 
     function drawFrame(dt, advance) {
       ctx.clearRect(0, 0, width, height);
-      if (userPaused) return;
 
       const rgb = isDark ? '232, 244, 255' : '118, 160, 200';
       const starRgb = isDark ? '255, 240, 200' : '120, 158, 198';
@@ -1399,7 +1386,7 @@
     }
 
     function loop(ts) {
-      if (userPaused || prefersReduced || document.hidden) {
+      if (prefersReduced || document.hidden) {
         rafId = 0;
         return;
       }
@@ -1415,11 +1402,6 @@
         rafId = 0;
       }
       lastTime = 0;
-      syncPauseUi();
-      if (userPaused) {
-        ctx.clearRect(0, 0, width, height);
-        return;
-      }
       if (prefersReduced) {
         drawFrame(0, false);
         return;
@@ -1429,28 +1411,13 @@
       }
     }
 
-    if (el.snowToggleBtn) {
-      el.snowToggleBtn.addEventListener('click', () => {
-        if (prefersReduced && !userPaused) {
-          userPaused = true;
-        } else {
-          userPaused = !userPaused;
-          if (!userPaused && prefersReduced) {
-            prefersReduced = false;
-          }
-        }
-        startOrStop();
-      });
-    }
-
     darkQuery.addEventListener('change', (e) => {
       isDark = e.matches;
-      if (userPaused || prefersReduced) drawFrame(0, false);
+      if (prefersReduced) drawFrame(0, false);
     });
 
     reducedMotionQuery.addEventListener('change', (e) => {
       prefersReduced = e.matches;
-      if (prefersReduced) userPaused = true;
       startOrStop();
     });
 
@@ -1458,7 +1425,7 @@
       if (document.hidden && rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;
-      } else if (!document.hidden && !userPaused && !prefersReduced && !rafId) {
+      } else if (!document.hidden && !prefersReduced && !rafId) {
         lastTime = 0;
         rafId = requestAnimationFrame(loop);
       }
