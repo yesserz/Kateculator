@@ -6,40 +6,118 @@
   <meta name="color-scheme" content="light dark">
 
   <title>Kateculator</title>
-  <meta name="description" content="Kateculator — простой калькулятор времени сборов и будильника с аналоговыми часами.">
-  <meta name="theme-color" content="#FBF6EE" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#151218" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Kateculator — зимний калькулятор времени сборов и будильника с аналоговыми часами.">
+  <meta name="theme-color" content="#F2F6FB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D141F" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kateculator">
 
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=7">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=7">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=7">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Nunito:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
+  <!-- Gentle snowfall canvas behind content -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Delicate Nordic fairy-light garland along the top -->
+  <div class="winter-garland-wrap" aria-hidden="true">
+    <svg class="winter-garland" viewBox="0 0 640 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-8 6 Q 80 34, 160 12 Q 240 34, 320 12 Q 400 34, 480 12 Q 560 34, 648 6" stroke="var(--garland-wire)" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Bulbs -->
+      <g class="bulb bulb-a">
+        <circle class="bulb-halo" cx="46" cy="21" r="9.5" fill="var(--bulb-gold)"/>
+        <rect x="44" y="15.5" width="4" height="3.2" rx="1" fill="var(--garland-wire)"/>
+        <circle cx="46" cy="21" r="4.2" fill="var(--bulb-gold)"/>
+      </g>
+      <g class="bulb bulb-b">
+        <circle class="bulb-halo" cx="114" cy="23" r="9.5" fill="var(--bulb-berry)"/>
+        <rect x="112" y="17.5" width="4" height="3.2" rx="1" fill="var(--garland-wire)"/>
+        <circle cx="114" cy="23" r="4.2" fill="var(--bulb-berry)"/>
+      </g>
+      <g class="bulb bulb-c">
+        <circle class="bulb-halo" cx="196" cy="22" r="9.5" fill="var(--bulb-ice)"/>
+        <rect x="194" y="16.5" width="4" height="3.2" rx="1" fill="var(--garland-wire)"/>
+        <circle cx="196" cy="22" r="4.2" fill="var(--bulb-ice)"/>
+      </g>
+      <g class="bulb bulb-a">
+        <circle class="bulb-halo" cx="268" cy="24" r="9.5" fill="var(--bulb-gold)"/>
+        <rect x="266" y="18.5" width="4" height="3.2" rx="1" fill="var(--garland-wire)"/>
+        <circle cx="268" cy="24" r="4.2" fill="var(--bulb-gold)"/>
+      </g>
+      <g class="bulb bulb-d">
+        <circle class="bulb-halo" cx="320" cy="17" r="10" fill="var(--bulb-pine)"/>
+        <rect x="318" y="11.5" width="4" height="3.2" rx="1" fill="var(--garland-wire)"/>
+        <circle cx="320" cy="17" r="4.4" fill="var(--bulb-pine)"/>
+      </g>
+      <g class="bulb bulb-b">
+        <circle class="bulb-halo" cx="372" cy="24" r="9.5" fill="var(--bulb-berry)"/>
+        <rect x="370" y="18.5" width="4" height="3.2" rx="1" fill="var(--garland-wire)"/>
+        <circle cx="372" cy="24" r="4.2" fill="var(--bulb-berry)"/>
+      </g>
+      <g class="bulb bulb-a">
+        <circle class="bulb-halo" cx="444" cy="22" r="9.5" fill="var(--bulb-gold)"/>
+        <rect x="442" y="16.5" width="4" height="3.2" rx="1" fill="var(--garland-wire)"/>
+        <circle cx="444" cy="22" r="4.2" fill="var(--bulb-gold)"/>
+      </g>
+      <g class="bulb bulb-c">
+        <circle class="bulb-halo" cx="526" cy="23" r="9.5" fill="var(--bulb-ice)"/>
+        <rect x="524" y="17.5" width="4" height="3.2" rx="1" fill="var(--garland-wire)"/>
+        <circle cx="526" cy="23" r="4.2" fill="var(--bulb-ice)"/>
+      </g>
+      <g class="bulb bulb-d">
+        <circle class="bulb-halo" cx="594" cy="21" r="9.5" fill="var(--bulb-gold)"/>
+        <rect x="592" y="15.5" width="4" height="3.2" rx="1" fill="var(--garland-wire)"/>
+        <circle cx="594" cy="21" r="4.2" fill="var(--bulb-gold)"/>
+      </g>
+    </svg>
+  </div>
+
   <div class="app-shell">
     <header class="top-bar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
-            <circle cx="18" cy="19" r="12" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.4"/>
-            <path d="M9 9.5A5 5 0 0 1 15 6" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M27 9.5A5 5 0 0 0 21 6" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M18 19L14 21.5" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M18 19L12.5 19" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="18" cy="19" r="2" fill="var(--accent)"/>
+            <circle cx="18" cy="19.5" r="11.5" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="2.3"/>
+            <path d="M9 10A5 5 0 0 1 15 6.5" stroke="var(--target-gold)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M27 10A5 5 0 0 0 21 6.5" stroke="var(--target-gold)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="18" cy="8.2" r="2.1" fill="var(--accent)"/>
+            <path d="M18 19.5L14 22" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M18 19.5L12.5 19.5" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18" cy="19.5" r="2" fill="var(--target-gold)"/>
           </svg>
         </div>
         <h1>Kate<em>culator</em></h1>
       </div>
+
+      <!-- Accessible pause/play control for snowfall & fairy-light animation (WCAG 2.2.2) -->
+      <button
+        type="button"
+        id="snowToggleBtn"
+        class="icon-btn snow-toggle-btn"
+        aria-label="Остановить снег"
+        title="Остановить снег"
+      >
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="2.5" x2="12" y2="21.5"/>
+          <line x1="3.8" y1="7.2" x2="20.2" y2="16.8"/>
+          <line x1="20.2" y1="7.2" x2="3.8" y2="16.8"/>
+          <path d="M9.6 4.8L12 7l2.4-2.2"/>
+          <path d="M9.6 19.2L12 17l2.4 2.2"/>
+          <path d="M5.2 10.6L7.6 9.4l-.8-2.6"/>
+          <path d="M18.8 13.4L16.4 14.6l.8 2.6"/>
+          <path d="M18.8 10.6L16.4 9.4l.8-2.6"/>
+          <path d="M5.2 13.4L7.6 14.6l-.8 2.6"/>
+        </svg>
+      </button>
     </header>
 
     <main class="main-grid">
@@ -72,15 +150,15 @@
 
               <defs>
                 <filter id="clockShadow" x="-15%" y="-10%" width="130%" height="130%">
-                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1E140E" flood-opacity="0.14"/>
+                  <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#0B1928" flood-opacity="0.18"/>
                 </filter>
-                <radialGradient id="dialGrad" cx="38%" cy="30%" r="72%">
+                <radialGradient id="dialGrad" cx="38%" cy="28%" r="74%">
                   <stop offset="0%" stop-color="var(--dial-bg-top)"/>
                   <stop offset="100%" stop-color="var(--dial-bg-bottom)"/>
                 </radialGradient>
                 <linearGradient id="bellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#F8D277"/>
-                  <stop offset="100%" stop-color="#DF9E2B"/>
+                  <stop offset="0%" stop-color="#FCE094"/>
+                  <stop offset="100%" stop-color="#D89A24"/>
                 </linearGradient>
                 <pattern id="bufferStripe" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <rect width="7" height="7" fill="var(--buffer-fill)"/>
@@ -94,25 +172,59 @@
                 <line x1="226" y1="298" x2="246" y2="324"/>
               </g>
 
-              <!-- Twin bells -->
+              <!-- Twin golden bells with subtle frost sheen -->
               <g class="clock-bells" aria-hidden="true">
-                <line x1="160" y1="26" x2="160" y2="54" stroke="var(--clock-bezel)" stroke-width="7" stroke-linecap="round"/>
-                <line x1="145" y1="26" x2="175" y2="26" stroke="var(--clock-bezel)" stroke-width="8" stroke-linecap="round"/>
+                <line x1="160" y1="24" x2="160" y2="54" stroke="var(--clock-bezel)" stroke-width="7" stroke-linecap="round"/>
+                <line x1="145" y1="24" x2="175" y2="24" stroke="var(--clock-bezel)" stroke-width="8" stroke-linecap="round"/>
                 <g>
                   <line x1="95" y1="74" x2="112" y2="90" stroke="var(--clock-bezel)" stroke-width="7" stroke-linecap="round"/>
                   <path d="M58 84 A44 44 0 0 1 124 44 Z" fill="url(#bellGrad)" stroke="var(--clock-bezel)" stroke-width="5.5" stroke-linejoin="round"/>
+                  <path d="M72 68 A32 32 0 0 1 108 50" stroke="rgba(255,255,255,0.68)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
                 </g>
                 <g>
                   <line x1="225" y1="74" x2="208" y2="90" stroke="var(--clock-bezel)" stroke-width="7" stroke-linecap="round"/>
                   <path d="M262 84 A44 44 0 0 0 196 44 Z" fill="url(#bellGrad)" stroke="var(--clock-bezel)" stroke-width="5.5" stroke-linejoin="round"/>
+                  <path d="M248 68 A32 32 0 0 0 212 50" stroke="rgba(255,255,255,0.68)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
                 </g>
               </g>
 
-              <!-- Outer ceramic case -->
+              <!-- Outer ceramic & frost case -->
               <g filter="url(#clockShadow)">
                 <circle cx="160" cy="184" r="134" fill="var(--clock-bezel)"/>
                 <circle cx="160" cy="184" r="125" fill="var(--clock-rim)"/>
                 <circle cx="160" cy="184" r="118" fill="url(#dialGrad)"/>
+              </g>
+
+              <!-- Subtle winter holly & pine sprig perched on the top rim -->
+              <g class="clock-holly" aria-hidden="true">
+                <path d="M160 56 C148 47 135 47 127 54 C136 60 148 61 160 56 Z" fill="var(--holly-leaf)" stroke="var(--clock-bezel)" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M160 56 C172 47 185 47 193 54 C184 60 172 61 160 56 Z" fill="var(--holly-leaf)" stroke="var(--clock-bezel)" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M160 56 C152 44 143 40 137 43 C142 50 150 54 160 56 Z" fill="var(--holly-leaf-hi)" stroke="var(--clock-bezel)" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M160 56 C168 44 177 40 183 43 C178 50 170 54 160 56 Z" fill="var(--holly-leaf-hi)" stroke="var(--clock-bezel)" stroke-width="2.2" stroke-linejoin="round"/>
+                <circle cx="154.5" cy="56.5" r="4.6" fill="var(--holly-berry)" stroke="var(--clock-bezel)" stroke-width="2"/>
+                <circle cx="165.5" cy="56.5" r="4.6" fill="var(--holly-berry)" stroke="var(--clock-bezel)" stroke-width="2"/>
+                <circle cx="160" cy="51.2" r="5" fill="var(--holly-berry-hi)" stroke="var(--clock-bezel)" stroke-width="2"/>
+              </g>
+
+              <!-- Delicate frost crystal watermark inside dial -->
+              <g class="dial-frost-marks" aria-hidden="true" stroke="var(--dial-frost)" stroke-width="1.2" stroke-linecap="round">
+                <g transform="translate(116 142) scale(0.75)">
+                  <line x1="0" y1="-8" x2="0" y2="8"/>
+                  <line x1="-7" y1="-4" x2="7" y2="4"/>
+                  <line x1="7" y1="-4" x2="-7" y2="4"/>
+                </g>
+                <g transform="translate(206 148) scale(0.65)">
+                  <line x1="0" y1="-8" x2="0" y2="8"/>
+                  <line x1="-7" y1="-4" x2="7" y2="4"/>
+                  <line x1="7" y1="-4" x2="-7" y2="4"/>
+                </g>
+                <g transform="translate(204 224) scale(0.7)">
+                  <line x1="0" y1="-8" x2="0" y2="8"/>
+                  <line x1="-7" y1="-4" x2="7" y2="4"/>
+                  <line x1="7" y1="-4" x2="-7" y2="4"/>
+                </g>
+                <circle cx="122" cy="226" r="1.8" fill="var(--dial-frost)" stroke="none"/>
+                <circle cx="192" cy="126" r="1.6" fill="var(--dial-frost)" stroke="none"/>
               </g>
 
               <!-- Subtle inner reference ring -->
@@ -129,14 +241,14 @@
                 <text id="clockDaypartText" x="160" y="233" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="0.06em" fill="var(--ink-muted)">УТРО</text>
               </g>
 
-              <!-- Target arrival hand (gold dashed) + draggable handle -->
+              <!-- Target arrival hand (champagne gold dashed) + draggable handle -->
               <g id="clockTargetGroup">
                 <line id="targetHourHand" x1="160" y1="184" x2="160" y2="112" stroke="var(--target-gold)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 5"/>
                 <line id="targetMinTick" x1="160" y1="74" x2="160" y2="66" stroke="var(--target-gold)" stroke-width="4" stroke-linecap="round"/>
                 <g id="targetDragHandle" class="drag-handle" tabindex="0" role="slider" aria-label="Повернуть время прибытия" aria-valuemin="0" aria-valuemax="1435" aria-valuenow="530">
                   <circle class="drag-halo" cx="160" cy="70" r="18" fill="transparent"/>
                   <circle class="drag-pin" cx="160" cy="70" r="9.5" fill="var(--target-gold)" stroke="var(--dial-bg-top)" stroke-width="2.6"/>
-                  <circle class="drag-dot" cx="160" cy="70" r="3" fill="#2A211C"/>
+                  <circle class="drag-dot" cx="160" cy="70" r="3" fill="#182633"/>
                 </g>
               </g>
 
@@ -145,7 +257,7 @@
                 <line id="alarmHourHand" x1="160" y1="184" x2="160" y2="122" stroke="var(--ink)" stroke-width="7.5" stroke-linecap="round"/>
                 <line id="alarmMinuteHand" x1="160" y1="184" x2="160" y2="90" stroke="var(--accent)" stroke-width="4.8" stroke-linecap="round"/>
                 <line id="liveSecondHand" x1="160" y1="198" x2="160" y2="86" stroke="var(--second-hand)" stroke-width="1.6" stroke-linecap="round"/>
-                <circle cx="160" cy="184" r="8.5" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>
+                <circle cx="160" cy="184" r="8.5" fill="var(--target-gold)" stroke="var(--ink)" stroke-width="3"/>
                 <circle cx="160" cy="184" r="2.6" fill="var(--dial-bg-top)"/>
               </g>
 
@@ -271,7 +383,19 @@
     </main>
 
     <footer class="app-footer">
-      <p>Не насилуй калькулятор</p>
+      <p class="footer-winter-line">
+        <svg class="footer-flake" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="8" y1="1.5" x2="8" y2="14.5"/>
+          <line x1="2.4" y1="4.7" x2="13.6" y2="11.3"/>
+          <line x1="13.6" y1="4.7" x2="2.4" y2="11.3"/>
+        </svg>
+        <span>Не насилуй калькулятор</span>
+        <svg class="footer-flake" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="8" y1="1.5" x2="8" y2="14.5"/>
+          <line x1="2.4" y1="4.7" x2="13.6" y2="11.3"/>
+          <line x1="13.6" y1="4.7" x2="2.4" y2="11.3"/>
+        </svg>
+      </p>
     </footer>
   </div>
 
@@ -351,6 +475,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>

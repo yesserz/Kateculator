@@ -1,96 +1,128 @@
 /* ==========================================================================
-   Kateculator — Mobile-first Adaptive Ceramic Alarm Calculator
+   Kateculator — Nordic Winter & New Year Edition (Adaptive Light & Dark)
    ========================================================================== */
 
 :root {
-  /* Light palette raw tokens */
-  --bg-light: #fbf6ee;
-  --bg-glow-light: #fde8d3;
-  --surface-light: #fffdf9;
+  /* Light palette — Frosty Porcelain, Pine & Cranberry */
+  --bg-light: #f2f6fb;
+  --bg-glow-cool-light: #dceaf7;
+  --bg-glow-warm-light: rgba(246, 206, 126, 0.34);
+  --surface-light: rgba(255, 255, 255, 0.88);
   --surface-elevated-light: #ffffff;
-  --surface-subtle-light: #f4ece0;
-  --border-light: #e5d9c8;
-  --border-strong-light: #d2c2ac;
+  --surface-subtle-light: #eaf1f8;
+  --border-light: #d5e1ee;
+  --border-strong-light: #b9cbe0;
+  --frost-highlight-light: rgba(255, 255, 255, 0.92);
 
-  --ink-light: #2a211c;
-  --ink-muted-light: #64554b;
-  --accent-light: #d84f30;
-  --accent-hover-light: #c14225;
-  --accent-soft-light: #fde9e2;
+  --ink-light: #182633;
+  --ink-muted-light: #4f6478;
+  --accent-light: #c6353b;
+  --accent-hover-light: #ad292f;
+  --accent-soft-light: #fbe7e8;
   --accent-ink-light: #ffffff;
-  --target-gold-light: #dda01e;
+  --target-gold-light: #d4961f;
   --target-gold-soft-light: #fcf2d6;
 
-  --clock-bezel-light: #2a211c;
-  --clock-rim-light: #ede3d5;
-  --dial-bg-top-light: #fffefb;
-  --dial-bg-bottom-light: #f4ece0;
-  --dial-hairline-light: rgba(42, 33, 28, 0.14);
-  --dial-badge-bg-light: rgba(244, 236, 224, 0.92);
-  --second-hand-light: #c98f32;
-  --buffer-fill-light: rgba(216, 79, 48, 0.18);
-  --buffer-stripe-light: rgba(216, 79, 48, 0.42);
+  --clock-bezel-light: #162826;
+  --clock-rim-light: #dce7f2;
+  --dial-bg-top-light: #ffffff;
+  --dial-bg-bottom-light: #ecf3fa;
+  --dial-hairline-light: rgba(24, 38, 51, 0.14);
+  --dial-badge-bg-light: rgba(234, 241, 248, 0.94);
+  --dial-frost-light: rgba(90, 147, 199, 0.24);
+  --second-hand-light: #c89128;
+  --buffer-fill-light: rgba(198, 53, 59, 0.16);
+  --buffer-stripe-light: rgba(198, 53, 59, 0.42);
 
-  --focus-ring-light: #2a211c;
+  --holly-leaf-light: #2b7556;
+  --holly-leaf-hi-light: #3b936d;
+  --holly-berry-light: #c6353b;
+  --holly-berry-hi-light: #e44c52;
+
+  --garland-wire-light: rgba(24, 42, 40, 0.34);
+  --bulb-gold-light: #e5a727;
+  --bulb-berry-light: #d8434a;
+  --bulb-ice-light: #5c9fd4;
+  --bulb-pine-light: #3b936d;
+  --bulb-halo-opacity-light: 0.22;
+
+  --focus-ring-light: #182633;
   --danger-light: #c2362b;
   --danger-soft-light: #fce9e7;
-  --sleep-good-bg-light: #e6f2ea;
-  --sleep-good-ink-light: #26593b;
+  --sleep-good-bg-light: #e3f2ec;
+  --sleep-good-ink-light: #1e5740;
   --sleep-mid-bg-light: #fdf2d7;
-  --sleep-mid-ink-light: #764c09;
-  --sleep-low-bg-light: #fde7e4;
-  --sleep-low-ink-light: #8d241b;
-  --scrollbar-track-light: #f0e6d8;
-  --scrollbar-thumb-light: #b9a792;
+  --sleep-mid-ink-light: #754b09;
+  --sleep-low-bg-light: #fde7e8;
+  --sleep-low-ink-light: #8d2025;
+  --scrollbar-track-light: #e5eef7;
+  --scrollbar-thumb-light: #9eb3c7;
 
-  /* Dark palette raw tokens */
-  --bg-dark: #151218;
-  --bg-glow-dark: #2a1d26;
-  --surface-dark: #201b24;
-  --surface-elevated-dark: #28222e;
-  --surface-subtle-dark: #2c2533;
-  --border-dark: #3a3142;
-  --border-strong-dark: #4f445a;
+  /* Dark palette — Winter Starlight, Pine Aurora & Fairy Lights */
+  --bg-dark: #0d141f;
+  --bg-glow-cool-dark: #152b3b;
+  --bg-glow-warm-dark: rgba(244, 198, 93, 0.14);
+  --surface-dark: rgba(21, 32, 47, 0.86);
+  --surface-elevated-dark: #1b293c;
+  --surface-subtle-dark: #213249;
+  --border-dark: #2c4059;
+  --border-strong-dark: #3d5676;
+  --frost-highlight-dark: rgba(206, 230, 255, 0.14);
 
-  --ink-dark: #f6efe6;
-  --ink-muted-dark: #bdb0a6;
-  --accent-dark: #f07454;
-  --accent-hover-dark: #f6886b;
-  --accent-soft-dark: rgba(240, 116, 84, 0.18);
-  --accent-ink-dark: #1b120e;
-  --target-gold-dark: #f2be4c;
-  --target-gold-soft-dark: rgba(242, 190, 76, 0.18);
+  --ink-dark: #f1f6fb;
+  --ink-muted-dark: #9fb3c8;
+  --accent-dark: #f06266;
+  --accent-hover-dark: #f6797c;
+  --accent-soft-dark: rgba(240, 98, 102, 0.18);
+  --accent-ink-dark: #190d0f;
+  --target-gold-dark: #f4c65d;
+  --target-gold-soft-dark: rgba(244, 198, 93, 0.18);
 
-  --clock-bezel-dark: #100d13;
-  --clock-rim-dark: #3b3244;
-  --dial-bg-top-dark: #292330;
-  --dial-bg-bottom-dark: #1c1822;
-  --dial-hairline-dark: rgba(246, 239, 230, 0.16);
-  --dial-badge-bg-dark: rgba(44, 37, 51, 0.92);
-  --second-hand-dark: #f2be4c;
-  --buffer-fill-dark: rgba(240, 116, 84, 0.24);
-  --buffer-stripe-dark: rgba(240, 116, 84, 0.52);
+  --clock-bezel-dark: #091018;
+  --clock-rim-dark: #2d425a;
+  --dial-bg-top-dark: #1c2b3e;
+  --dial-bg-bottom-dark: #121d2b;
+  --dial-hairline-dark: rgba(232, 243, 255, 0.16);
+  --dial-badge-bg-dark: rgba(31, 47, 68, 0.92);
+  --dial-frost-dark: rgba(164, 209, 248, 0.2);
+  --second-hand-dark: #f4c65d;
+  --buffer-fill-dark: rgba(240, 98, 102, 0.22);
+  --buffer-stripe-dark: rgba(240, 98, 102, 0.52);
 
-  --focus-ring-dark: #f6efe6;
-  --danger-dark: #f27268;
-  --danger-soft-dark: rgba(242, 114, 104, 0.16);
-  --sleep-good-bg-dark: rgba(110, 178, 134, 0.18);
-  --sleep-good-ink-dark: #a6e2ba;
-  --sleep-mid-bg-dark: rgba(242, 190, 76, 0.18);
-  --sleep-mid-ink-dark: #f9d888;
-  --sleep-low-bg-dark: rgba(240, 116, 84, 0.22);
-  --sleep-low-ink-dark: #ffb5a2;
-  --scrollbar-track-dark: #1d1822;
-  --scrollbar-thumb-dark: #5a4e64;
+  --holly-leaf-dark: #328864;
+  --holly-leaf-hi-dark: #49aa80;
+  --holly-berry-dark: #de454c;
+  --holly-berry-hi-dark: #f5686e;
+
+  --garland-wire-dark: rgba(180, 206, 232, 0.34);
+  --bulb-gold-dark: #ffd675;
+  --bulb-berry-dark: #ff7378;
+  --bulb-ice-dark: #88ccff;
+  --bulb-pine-dark: #6ad3a6;
+  --bulb-halo-opacity-dark: 0.38;
+
+  --focus-ring-dark: #f1f6fb;
+  --danger-dark: #f47470;
+  --danger-soft-dark: rgba(244, 116, 112, 0.16);
+  --sleep-good-bg-dark: rgba(74, 168, 128, 0.2);
+  --sleep-good-ink-dark: #9ce6c5;
+  --sleep-mid-bg-dark: rgba(244, 198, 93, 0.18);
+  --sleep-mid-ink-dark: #fae094;
+  --sleep-low-bg-dark: rgba(240, 98, 102, 0.22);
+  --sleep-low-ink-dark: #ffb4b6;
+  --scrollbar-track-dark: #131d2b;
+  --scrollbar-thumb-dark: #3f5773;
 
   /* Default (Light) fallback assignments */
   --bg: var(--bg-light);
-  --bg-glow: var(--bg-glow-light);
+  --bg-glow-cool: var(--bg-glow-cool-light);
+  --bg-glow-warm: var(--bg-glow-warm-light);
   --surface: var(--surface-light);
   --surface-elevated: var(--surface-elevated-light);
   --surface-subtle: var(--surface-subtle-light);
   --border: var(--border-light);
   --border-strong: var(--border-strong-light);
+  --frost-highlight: var(--frost-highlight-light);
   --ink: var(--ink-light);
   --ink-muted: var(--ink-muted-light);
   --accent: var(--accent-light);
@@ -105,9 +137,20 @@
   --dial-bg-bottom: var(--dial-bg-bottom-light);
   --dial-hairline: var(--dial-hairline-light);
   --dial-badge-bg: var(--dial-badge-bg-light);
+  --dial-frost: var(--dial-frost-light);
   --second-hand: var(--second-hand-light);
   --buffer-fill: var(--buffer-fill-light);
   --buffer-stripe: var(--buffer-stripe-light);
+  --holly-leaf: var(--holly-leaf-light);
+  --holly-leaf-hi: var(--holly-leaf-hi-light);
+  --holly-berry: var(--holly-berry-light);
+  --holly-berry-hi: var(--holly-berry-hi-light);
+  --garland-wire: var(--garland-wire-light);
+  --bulb-gold: var(--bulb-gold-light);
+  --bulb-berry: var(--bulb-berry-light);
+  --bulb-ice: var(--bulb-ice-light);
+  --bulb-pine: var(--bulb-pine-light);
+  --bulb-halo-opacity: var(--bulb-halo-opacity-light);
   --focus-ring: var(--focus-ring-light);
   --danger: var(--danger-light);
   --danger-soft: var(--danger-soft-light);
@@ -123,12 +166,14 @@
   /* Fallback for browsers without light-dark() */
   @media (prefers-color-scheme: dark) {
     --bg: var(--bg-dark);
-    --bg-glow: var(--bg-glow-dark);
+    --bg-glow-cool: var(--bg-glow-cool-dark);
+    --bg-glow-warm: var(--bg-glow-warm-dark);
     --surface: var(--surface-dark);
     --surface-elevated: var(--surface-elevated-dark);
     --surface-subtle: var(--surface-subtle-dark);
     --border: var(--border-dark);
     --border-strong: var(--border-strong-dark);
+    --frost-highlight: var(--frost-highlight-dark);
     --ink: var(--ink-dark);
     --ink-muted: var(--ink-muted-dark);
     --accent: var(--accent-dark);
@@ -143,9 +188,20 @@
     --dial-bg-bottom: var(--dial-bg-bottom-dark);
     --dial-hairline: var(--dial-hairline-dark);
     --dial-badge-bg: var(--dial-badge-bg-dark);
+    --dial-frost: var(--dial-frost-dark);
     --second-hand: var(--second-hand-dark);
     --buffer-fill: var(--buffer-fill-dark);
     --buffer-stripe: var(--buffer-stripe-dark);
+    --holly-leaf: var(--holly-leaf-dark);
+    --holly-leaf-hi: var(--holly-leaf-hi-dark);
+    --holly-berry: var(--holly-berry-dark);
+    --holly-berry-hi: var(--holly-berry-hi-dark);
+    --garland-wire: var(--garland-wire-dark);
+    --bulb-gold: var(--bulb-gold-dark);
+    --bulb-berry: var(--bulb-berry-dark);
+    --bulb-ice: var(--bulb-ice-dark);
+    --bulb-pine: var(--bulb-pine-dark);
+    --bulb-halo-opacity: var(--bulb-halo-opacity-dark);
     --focus-ring: var(--focus-ring-dark);
     --danger: var(--danger-dark);
     --danger-soft: var(--danger-soft-dark);
@@ -162,12 +218,14 @@
   /* Modern adaptive color resolution */
   @supports (color: light-dark(white, black)) {
     --bg: light-dark(var(--bg-light), var(--bg-dark));
-    --bg-glow: light-dark(var(--bg-glow-light), var(--bg-glow-dark));
+    --bg-glow-cool: light-dark(var(--bg-glow-cool-light), var(--bg-glow-cool-dark));
+    --bg-glow-warm: light-dark(var(--bg-glow-warm-light), var(--bg-glow-warm-dark));
     --surface: light-dark(var(--surface-light), var(--surface-dark));
     --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
     --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
     --border: light-dark(var(--border-light), var(--border-dark));
     --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --frost-highlight: light-dark(var(--frost-highlight-light), var(--frost-highlight-dark));
     --ink: light-dark(var(--ink-light), var(--ink-dark));
     --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
     --accent: light-dark(var(--accent-light), var(--accent-dark));
@@ -182,9 +240,19 @@
     --dial-bg-bottom: light-dark(var(--dial-bg-bottom-light), var(--dial-bg-bottom-dark));
     --dial-hairline: light-dark(var(--dial-hairline-light), var(--dial-hairline-dark));
     --dial-badge-bg: light-dark(var(--dial-badge-bg-light), var(--dial-badge-bg-dark));
+    --dial-frost: light-dark(var(--dial-frost-light), var(--dial-frost-dark));
     --second-hand: light-dark(var(--second-hand-light), var(--second-hand-dark));
     --buffer-fill: light-dark(var(--buffer-fill-light), var(--buffer-fill-dark));
     --buffer-stripe: light-dark(var(--buffer-stripe-light), var(--buffer-stripe-dark));
+    --holly-leaf: light-dark(var(--holly-leaf-light), var(--holly-leaf-dark));
+    --holly-leaf-hi: light-dark(var(--holly-leaf-hi-light), var(--holly-leaf-hi-dark));
+    --holly-berry: light-dark(var(--holly-berry-light), var(--holly-berry-dark));
+    --holly-berry-hi: light-dark(var(--holly-berry-hi-light), var(--holly-berry-hi-dark));
+    --garland-wire: light-dark(var(--garland-wire-light), var(--garland-wire-dark));
+    --bulb-gold: light-dark(var(--bulb-gold-light), var(--bulb-gold-dark));
+    --bulb-berry: light-dark(var(--bulb-berry-light), var(--bulb-berry-dark));
+    --bulb-ice: light-dark(var(--bulb-ice-light), var(--bulb-ice-dark));
+    --bulb-pine: light-dark(var(--bulb-pine-light), var(--bulb-pine-dark));
     --focus-ring: light-dark(var(--focus-ring-light), var(--focus-ring-dark));
     --danger: light-dark(var(--danger-light), var(--danger-dark));
     --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
@@ -213,8 +281,8 @@
   --radius-lg: 26px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 2px 6px rgba(34, 22, 16, 0.05), 0 14px 34px rgba(34, 22, 16, 0.07);
-  --shadow-soft: 0 2px 10px rgba(34, 22, 16, 0.08);
+  --shadow-card: 0 2px 6px rgba(10, 24, 40, 0.06), 0 14px 36px rgba(10, 24, 40, 0.09);
+  --shadow-soft: 0 2px 10px rgba(10, 24, 40, 0.08);
 
   /* Adaptive touch target size (WCAG 2.5.8 & 2.5.5) */
   --target-size: 32px;
@@ -248,7 +316,9 @@ body {
   font-family: var(--font-sans);
   color: var(--ink);
   background-color: var(--bg);
-  background-image: radial-gradient(ellipse 95% 420px at 50% -60px, var(--bg-glow), transparent 72%);
+  background-image:
+    radial-gradient(ellipse 68% 180px at 50% -20px, var(--bg-glow-warm), transparent 72%),
+    radial-gradient(ellipse 105% 460px at 50% -40px, var(--bg-glow-cool), transparent 74%);
   background-repeat: no-repeat;
   line-height: 1.45;
   overflow-wrap: break-word;
@@ -311,13 +381,74 @@ button {
 }
 
 /* ==========================================================================
+   Winter Atmosphere — Snowfall Canvas & Fairy-Light Garland
+   ========================================================================== */
+
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.winter-garland-wrap {
+  position: relative;
+  z-index: 2;
+  max-inline-size: 1020px;
+  margin-inline: auto;
+  padding-block-start: env(safe-area-inset-top, 0px);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.winter-garland {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 40px;
+}
+
+.winter-garland .bulb-halo {
+  opacity: var(--bulb-halo-opacity);
+}
+
+/* Slow, gentle fairy-light glow (compositor opacity only; opt-in under no-preference) */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .winter-garland .bulb-a .bulb-halo {
+    animation: fairy-glow 4.2s ease-in-out infinite;
+  }
+  html:not(.motion-paused) .winter-garland .bulb-b .bulb-halo {
+    animation: fairy-glow 4.8s ease-in-out 1.1s infinite;
+  }
+  html:not(.motion-paused) .winter-garland .bulb-c .bulb-halo {
+    animation: fairy-glow 5.2s ease-in-out 2.1s infinite;
+  }
+  html:not(.motion-paused) .winter-garland .bulb-d .bulb-halo {
+    animation: fairy-glow 4.5s ease-in-out 0.6s infinite;
+  }
+}
+
+@keyframes fairy-glow {
+  0%, 100% {
+    opacity: var(--bulb-halo-opacity);
+  }
+  50% {
+    opacity: 0.08;
+  }
+}
+
+/* ==========================================================================
    Layout Shell
    ========================================================================== */
 
 .app-shell {
+  position: relative;
+  z-index: 1;
   max-inline-size: 1020px;
   margin-inline: auto;
-  padding-block-start: max(0.85rem, env(safe-area-inset-top, 0px));
+  padding-block-start: 0.2rem;
   padding-block-end: max(2rem, env(safe-area-inset-bottom, 0px));
   padding-inline-start: max(0.9rem, env(safe-area-inset-left, 0px));
   padding-inline-end: max(0.9rem, env(safe-area-inset-right, 0px));
@@ -326,14 +457,9 @@ button {
 .top-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-block-end: 0.95rem;
-}
-
-@media (min-width: 860px) {
-  .top-bar {
-    justify-content: flex-start;
-  }
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 0.9rem;
 }
 
 .brand {
@@ -351,7 +477,7 @@ button {
   border-radius: 14px;
   background: var(--surface-elevated);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
+  box-shadow: inset 0 1px 0 var(--frost-highlight), var(--shadow-soft);
 }
 
 .brand h1 {
@@ -376,13 +502,26 @@ button {
   border: 1px solid var(--border);
   background: var(--surface-elevated);
   color: var(--ink);
-  box-shadow: var(--shadow-soft);
+  box-shadow: inset 0 1px 0 var(--frost-highlight), var(--shadow-soft);
   flex: none;
 }
 
 .icon-btn:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 4px 12px rgba(34, 22, 16, 0.12);
+  box-shadow: 0 4px 12px rgba(10, 24, 40, 0.14);
+}
+
+.snow-toggle-btn {
+  color: var(--ink-muted);
+}
+
+.snow-toggle-btn:hover {
+  color: var(--ink);
+  border-color: var(--target-gold);
+}
+
+html.motion-paused .snow-toggle-btn {
+  opacity: 0.56;
 }
 
 .main-grid {
@@ -394,7 +533,7 @@ button {
 
 @media (min-width: 860px) {
   .app-shell {
-    padding-block-start: 1.5rem;
+    padding-block-start: 0.45rem;
     padding-inline: 1.5rem;
   }
 
@@ -417,7 +556,7 @@ button {
 }
 
 /* ==========================================================================
-   Panels & Cards
+   Panels & Frosted Cards
    ========================================================================== */
 
 .clock-card,
@@ -426,7 +565,8 @@ button {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1rem;
-  box-shadow: var(--shadow-card);
+  box-shadow: inset 0 1px 0 var(--frost-highlight), var(--shadow-card);
+  backdrop-filter: blur(8px);
 }
 
 @media (min-width: 520px) {
@@ -491,7 +631,7 @@ button {
 .mode-pill.is-active {
   background: var(--surface-elevated);
   color: var(--ink);
-  box-shadow: 0 1px 4px rgba(34, 22, 16, 0.12);
+  box-shadow: 0 1px 4px rgba(10, 24, 40, 0.14);
 }
 
 .clock-wrap {
@@ -549,7 +689,7 @@ button {
 .drag-handle:hover .drag-pin,
 .drag-handle:focus-visible .drag-pin,
 .clock-wrap.is-dragging .drag-pin {
-  filter: drop-shadow(0 2px 8px rgba(221, 160, 30, 0.55));
+  filter: drop-shadow(0 2px 8px rgba(212, 150, 31, 0.58));
 }
 
 .drag-handle:focus-visible {
@@ -684,12 +824,12 @@ button {
 .btn-primary {
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 4px 14px rgba(216, 79, 48, 0.28);
+  box-shadow: 0 4px 14px rgba(198, 53, 59, 0.28);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
-  box-shadow: 0 6px 18px rgba(216, 79, 48, 0.34);
+  box-shadow: 0 6px 18px rgba(198, 53, 59, 0.34);
 }
 
 .btn-secondary {
@@ -773,7 +913,7 @@ button {
   border: 2px solid var(--target-gold);
   border-radius: var(--radius-md);
   padding: 0.2rem 0.5rem;
-  box-shadow: 0 3px 12px rgba(221, 160, 30, 0.14);
+  box-shadow: 0 3px 12px rgba(212, 150, 31, 0.16);
 }
 
 .time-input-shell input[type="time"] {
@@ -1219,8 +1359,17 @@ button {
   color: var(--ink-muted);
 }
 
-.app-footer p {
+.footer-winter-line {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-flake {
+  color: var(--target-gold);
+  opacity: 0.8;
+  flex: none;
 }
 
 .toast-banner {
@@ -1256,7 +1405,7 @@ dialog.sheet-dialog {
   padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--surface-elevated);
   color: var(--ink);
   inline-size: min(94vw, 440px);
   max-block-size: min(88dvh, 720px);
@@ -1280,7 +1429,7 @@ dialog.sheet-dialog:modal {
 }
 
 dialog.sheet-dialog::backdrop {
-  background-color: rgba(20, 14, 18, 0);
+  background-color: rgba(11, 20, 32, 0);
   backdrop-filter: blur(0px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -1306,11 +1455,11 @@ dialog.sheet-dialog::backdrop {
   }
 
   &::backdrop {
-    background-color: rgba(20, 14, 18, 0.52);
+    background-color: rgba(11, 20, 32, 0.56);
     backdrop-filter: blur(3px);
 
     @starting-style {
-      background-color: rgba(20, 14, 18, 0);
+      background-color: rgba(11, 20, 32, 0);
       backdrop-filter: blur(0px);
     }
   }
@@ -1367,7 +1516,7 @@ dialog.sheet-dialog::backdrop {
 .field-group input[type="text"],
 .field-group input[type="number"] {
   border: 1.5px solid var(--border-strong);
-  background: var(--surface-elevated);
+  background: var(--surface-subtle);
   border-radius: var(--radius-sm);
   padding: 0.58rem 0.78rem;
   font-size: 0.96rem;
@@ -1423,7 +1572,7 @@ dialog.sheet-dialog::backdrop {
 
 .color-choice.is-selected {
   border-color: var(--ink);
-  box-shadow: 0 0 0 2px var(--surface);
+  box-shadow: 0 0 0 2px var(--surface-elevated);
 }
 
 .checkbox-row {

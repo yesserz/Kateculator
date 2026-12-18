@@ -11,22 +11,22 @@
   const CY = 184;
 
   const STEP_COLORS = [
-    { hex: '#F0B642', name: 'Медовый' },
-    { hex: '#E68352', name: 'Персиковый' },
-    { hex: '#9D7BC4', name: 'Лавандовый' },
-    { hex: '#DF7492', name: 'Розовый' },
-    { hex: '#68A37E', name: 'Шалфейный' },
-    { hex: '#578EC4', name: 'Небесный' },
-    { hex: '#4AA6A0', name: 'Мятный' },
-    { hex: '#D95B43', name: 'Терракотовый' },
+    { hex: '#E8B23F', name: 'Шампань' },
+    { hex: '#DE7A54', name: 'Имбирный' },
+    { hex: '#9B7EC4', name: 'Морозная слива' },
+    { hex: '#D96E88', name: 'Зимняя роза' },
+    { hex: '#4E9A7A', name: 'Хвойный' },
+    { hex: '#5A93C7', name: 'Ледяной синий' },
+    { hex: '#48A5A8', name: 'Морозная мята' },
+    { hex: '#CF4A4E', name: 'Клюквенный' },
   ];
 
   const QUICK_ADD_POOL = [
-    { title: 'Душ', minutes: 15, color: '#4AA6A0', isTransit: false },
-    { title: 'Макияж', minutes: 15, color: '#DF7492', isTransit: false },
-    { title: 'Позалипать в телефон', minutes: 10, color: '#9D7BC4', isTransit: false },
-    { title: 'Поискать ключи', minutes: 5, color: '#F0B642', isTransit: false },
-    { title: 'Выбрать наряд', minutes: 10, color: '#E68352', isTransit: false },
+    { title: 'Душ', minutes: 15, color: '#48A5A8', isTransit: false },
+    { title: 'Макияж', minutes: 15, color: '#D96E88', isTransit: false },
+    { title: 'Позалипать в телефон', minutes: 10, color: '#9B7EC4', isTransit: false },
+    { title: 'Поискать ключи', minutes: 5, color: '#E8B23F', isTransit: false },
+    { title: 'Выбрать наряд', minutes: 10, color: '#DE7A54', isTransit: false },
   ];
 
   function createDefaultState() {
@@ -34,12 +34,12 @@
       targetMinutes: 8 * 60 + 50, // 08:50
       bufferMinutes: 0,
       steps: [
-        { id: 'wake', title: 'Проснуться', minutes: 5, color: '#F0B642', enabled: true, isTransit: false },
-        { id: 'breakfast', title: 'Завтрак', minutes: 15, color: '#E68352', enabled: true, isTransit: false },
-        { id: 'bangs', title: 'Уложить чёлку', minutes: 5, color: '#9D7BC4', enabled: true, isTransit: false },
-        { id: 'dress', title: 'Одеться', minutes: 5, color: '#DF7492', enabled: true, isTransit: false },
-        { id: 'pack', title: 'Собраться', minutes: 5, color: '#68A37E', enabled: true, isTransit: false },
-        { id: 'road', title: 'Дорога', minutes: 30, color: '#578EC4', enabled: true, isTransit: true },
+        { id: 'wake', title: 'Проснуться', minutes: 5, color: '#E8B23F', enabled: true, isTransit: false },
+        { id: 'breakfast', title: 'Завтрак', minutes: 15, color: '#DE7A54', enabled: true, isTransit: false },
+        { id: 'bangs', title: 'Уложить чёлку', minutes: 5, color: '#9B7EC4', enabled: true, isTransit: false },
+        { id: 'dress', title: 'Одеться', minutes: 5, color: '#D96E88', enabled: true, isTransit: false },
+        { id: 'pack', title: 'Собраться', minutes: 5, color: '#4E9A7A', enabled: true, isTransit: false },
+        { id: 'road', title: 'Дорога', minutes: 30, color: '#5A93C7', enabled: true, isTransit: true },
       ],
     };
   }
@@ -263,6 +263,8 @@
     colorPickerGrid: document.getElementById('colorPickerGrid'),
     deleteTaskBtn: document.getElementById('deleteTaskBtn'),
 
+    snowCanvas: document.getElementById('snowCanvas'),
+    snowToggleBtn: document.getElementById('snowToggleBtn'),
     toastBanner: document.getElementById('toastBanner'),
   };
 
@@ -1272,6 +1274,202 @@
   }
 
   /* ========================================================================
+     Gentle Winter Snowfall Canvas (Adaptive Light/Dark + Pause/Reduced Motion)
+     ======================================================================== */
+
+  function setupWinterSnow() {
+    const canvas = el.snowCanvas;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isDark = darkQuery.matches;
+    let prefersReduced = reducedMotionQuery.matches;
+    let userPaused = prefersReduced;
+    let rafId = 0;
+    let lastTime = 0;
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+
+    function syncPauseUi() {
+      const paused = userPaused || prefersReduced;
+      document.documentElement.classList.toggle('motion-paused', paused);
+      if (el.snowToggleBtn) {
+        const label = paused ? 'Включить снег' : 'Остановить снег';
+        el.snowToggleBtn.setAttribute('aria-label', label);
+        el.snowToggleBtn.setAttribute('title', label);
+      }
+    }
+
+    function createFlake(randomY = true) {
+      const isStar = Math.random() < 0.22;
+      const depth = 0.45 + Math.random() * 0.85;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -12 - Math.random() * 30,
+        r: isStar ? 2.6 + depth * 2.2 : 1.1 + depth * 2.1,
+        vy: 14 + depth * 22,
+        vx: -6 + Math.random() * 12,
+        swayAmp: 10 + Math.random() * 18,
+        swayFreq: 0.4 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.28 + depth * 0.46,
+        isStar,
+        rot: Math.random() * Math.PI,
+        rotSpeed: (Math.random() - 0.5) * 0.55,
+      };
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const targetCount = width < 640 ? 36 : 54;
+      if (flakes.length === 0) {
+        flakes = Array.from({ length: targetCount }, () => createFlake(true));
+      } else if (flakes.length < targetCount) {
+        while (flakes.length < targetCount) flakes.push(createFlake(true));
+      } else if (flakes.length > targetCount) {
+        flakes.length = targetCount;
+      }
+
+      if (userPaused || prefersReduced) {
+        drawFrame(0, false);
+      }
+    }
+
+    function drawStarFlake(x, y, r, rot, strokeStyle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = 1.1;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let i = 0; i < 3; i += 1) {
+        const a = (i * Math.PI) / 3;
+        const dx = Math.cos(a) * r;
+        const dy = Math.sin(a) * r;
+        ctx.moveTo(-dx, -dy);
+        ctx.lineTo(dx, dy);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawFrame(dt, advance) {
+      ctx.clearRect(0, 0, width, height);
+      if (userPaused) return;
+
+      const rgb = isDark ? '232, 244, 255' : '118, 160, 200';
+      const starRgb = isDark ? '255, 240, 200' : '120, 158, 198';
+
+      for (const f of flakes) {
+        if (advance) {
+          f.phase += f.swayFreq * dt;
+          f.y += f.vy * dt;
+          f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
+          f.rot += f.rotSpeed * dt;
+
+          if (f.y > height + 16) {
+            f.y = -12;
+            f.x = Math.random() * width;
+          }
+          if (f.x < -20) f.x = width + 20;
+          if (f.x > width + 20) f.x = -20;
+        }
+
+        const alpha = isDark ? f.alpha : f.alpha * 0.72;
+        if (f.isStar) {
+          drawStarFlake(f.x, f.y, f.r, f.rot, `rgba(${starRgb}, ${alpha.toFixed(3)})`);
+        } else {
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function loop(ts) {
+      if (userPaused || prefersReduced || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      const dt = lastTime ? Math.min((ts - lastTime) / 1000, 0.05) : 0.016;
+      lastTime = ts;
+      drawFrame(dt, true);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function startOrStop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTime = 0;
+      syncPauseUi();
+      if (userPaused) {
+        ctx.clearRect(0, 0, width, height);
+        return;
+      }
+      if (prefersReduced) {
+        drawFrame(0, false);
+        return;
+      }
+      if (!document.hidden) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    if (el.snowToggleBtn) {
+      el.snowToggleBtn.addEventListener('click', () => {
+        if (prefersReduced && !userPaused) {
+          userPaused = true;
+        } else {
+          userPaused = !userPaused;
+          if (!userPaused && prefersReduced) {
+            prefersReduced = false;
+          }
+        }
+        startOrStop();
+      });
+    }
+
+    darkQuery.addEventListener('change', (e) => {
+      isDark = e.matches;
+      if (userPaused || prefersReduced) drawFrame(0, false);
+    });
+
+    reducedMotionQuery.addEventListener('change', (e) => {
+      prefersReduced = e.matches;
+      if (prefersReduced) userPaused = true;
+      startOrStop();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!document.hidden && !userPaused && !prefersReduced && !rafId) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(loop);
+      }
+    });
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    startOrStop();
+  }
+
+  /* ========================================================================
      Service Worker Registration
      ======================================================================== */
 
@@ -1299,6 +1497,7 @@
   bindEvents();
   renderAll();
   updateLiveSecondHand();
+  setupWinterSnow();
   registerPwa();
 
   setInterval(updateLiveSecondHand, 1000);

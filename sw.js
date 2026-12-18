@@ -1,15 +1,15 @@
-const CACHE_VERSION = 'kateculator-v6';
+const CACHE_VERSION = 'kateculator-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=6',
-  './app.js?v=6',
+  './styles.css?v=7',
+  './app.js?v=7',
   './manifest.webmanifest',
-  './icons/icon.svg',
-  './icons/icon-192.png',
+  './icons/icon.svg?v=7',
+  './icons/icon-192.png?v=7',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
+  './icons/apple-touch-icon.png?v=7',
 ];
 
 self.addEventListener('install', (event) => {
